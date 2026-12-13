@@ -1,0 +1,125 @@
+# Number Guessing Game
+
+Jogo de consola em Java em que o computador escolhe um número secreto e o jogador tenta adivinhá-lo, com pistas de "muito alto" ou "muito baixo" a cada tentativa.
+
+## Contexto do problema
+
+Uma escola primária quer um pequeno jogo de consola para ensinar às crianças a noção de "maior" e "menor". O computador escolhe um número secreto e o jogador tenta adivinhá-lo, recebendo pistas. O professor quer:
+
+- escolher o **nível de dificuldade**;
+- ver **estatísticas** no fim da sessão;
+- para uma aula de matemática, ver o **computador a jogar contra si próprio** com a melhor estratégia possível.
+
+## Funcionalidades
+
+Ao arrancar, o jogo mostra um menu principal:
+
+| Opção | Acção |
+|-------|-------|
+| `1` | **Jogar**: escolhe-se o nível e tenta-se adivinhar o número |
+| `2` | **Computador joga**: o computador tenta adivinhar um número no nível difícil |
+| `3` | **Estatísticas**: mostra os resultados acumulados na sessão |
+| `0` | **Sair** |
+
+### Níveis de dificuldade
+
+| Nível | Intervalo | Tentativas |
+|-------|-----------|------------|
+| 1. Fácil   | 1 – 50   | 10 |
+| 2. Médio   | 1 – 100  | 5  |
+| 3. Difícil | 1 – 1000 | 10 |
+
+Depois de cada palpite, o jogo responde com `Numero muito baixo!`, `Numero muito alto` ou `Voce venceu!`.
+
+### Estatísticas
+
+Durante a sessão são contabilizados:
+
+- número de partidas jogadas e de partidas ganhas;
+- taxa de acertos e taxa de erros;
+- número de palpites acima e abaixo do número secreto.
+
+## Requisitos
+
+- **Java 25** (JDK). O projecto está configurado para Java SE 25 e usa o sistema de módulos (`module-info.java`).
+- Opcional: **Eclipse IDE**, já que o repositório inclui os ficheiros `.project` e `.classpath`.
+
+## Como executar
+
+### Pela linha de comandos
+
+Na raiz do projecto:
+
+```bash
+# Compilar
+javac -d bin src/module-info.java src/number_guess_game/*.java
+
+# Executar
+java -p bin -m number_guess_game/number_guess_game.Main
+```
+
+### No Eclipse
+
+1. `File → Import → Existing Projects into Workspace` e seleccionar esta pasta.
+2. Abrir `src/number_guess_game/Main.java`.
+3. `Run As → Java Application`.
+
+## Exemplo de sessão
+
+```text
+1 Jogar,
+2 Computador joga
+3 Estatísticas
+0 Sair.
+1
+O jogo vai iniciar...
+Escolha um nivel de dificuldade:
+1. Easy [1-50] - 10 tentativas:
+2. Medium [1-100] - 7 tentativas:
+3. Hard - [1-1000] - 10 tentativas:
+1
+Vamos jogar...
+1 tentativa de 10
+Escolha um numero: 25
+Numero muito alto
+2 tentativa de 10
+Escolha um numero: 12
+Numero muito baixo!
+3 tentativa de 10
+Escolha um numero: 18
+Voce venceu!
+```
+
+## Estrutura do projecto
+
+```text
+number_guess_game/
+├── src/
+│   ├── module-info.java          # Declaração do módulo number_guess_game
+│   └── number_guess_game/
+│       ├── Main.java             # Ciclo do menu, partidas e estatísticas
+│       └── Game.java             # Estado de uma partida: nível, tentativas, número secreto e menus
+├── bin/                          # Classes compiladas (gerado)
+├── .project / .classpath / .settings/   # Configuração do Eclipse
+└── README
+```
+
+## Estado actual e limitações conhecidas
+
+O projecto ainda está em desenvolvimento. Estes pontos não cumprem por completo o enunciado ou têm erros:
+
+- **Estratégia do computador**: o computador escolhe palpites ao acaso. A melhor estratégia possível é a **pesquisa binária** (tentar sempre o meio do intervalo restante), que garante acertar em 1–1000 com no máximo 10 tentativas.
+- **Taxas nas estatísticas**: são calculadas com divisão inteira (`acertos / partidas`), por isso aparecem quase sempre como `0` ou `100`.
+- **Tentativas do nível Médio**: o menu anuncia 7 tentativas, mas o código atribui 5.
+- **Intervalos**: `1 + random.nextInt(51)` gera números de 1 a **51** (e de forma análoga 1–101 e 1–1001), um a mais do que o anunciado.
+- **Validação de entrada**: um valor não numérico termina o programa com uma excepção, e um nível fora de 1–3 é tratado como Difícil.
+- **Estatísticas misturadas**: as partidas do computador contam para as mesmas estatísticas do jogador.
+
+## Próximos passos sugeridos
+
+- [ ] Implementar a pesquisa binária na opção "Computador joga".
+- [ ] Corrigir o cálculo das taxas (usar `double`) e mostrá-las em percentagem.
+- [ ] Alinhar intervalos e número de tentativas entre o menu e o código.
+- [ ] Validar a entrada do utilizador.
+- [ ] Mostrar automaticamente as estatísticas ao sair.
+- [ ] Separar as estatísticas do jogador das do computador.
