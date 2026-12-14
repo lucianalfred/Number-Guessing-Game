@@ -37,7 +37,7 @@ The game tracks:
 
 ## Requirements
 
-- **Java JDK 25**
+- Java JDK 25
 - Java module system (`module-info.java`)
 - Eclipse IDE (optional)
 
