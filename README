@@ -1,63 +1,85 @@
-# Number Guessing Game
+Number Guessing Game
 
-A simple **Java console game** where the computer generates a secret number and the player tries to guess it. After each attempt, the game provides hints indicating whether the guess is too high or too low.
+A simple Java console game where the computer generates a secret number and the player tries to guess it. After each attempt, the game provides hints indicating whether the guess is too high or too low.
 
-The game also includes a computer guessing mode using **Binary Search** and a session statistics system.
+The game also includes a computer guessing mode using Binary Search and a session statistics system.
 
-## Features
+Features
 
-- **Play:** Guess the secret number based on the selected difficulty.
-- **Computer Plays:** The computer guesses a secret number using Binary Search.
-- **Statistics:** View game results and performance during the session.
+Play: Guess the secret number based on the selected difficulty.
 
-## Difficulty Levels
+Computer Plays: The computer guesses a secret number using Binary Search.
 
-| Level | Range | Attempts |
-|:---:|:---:|:---:|
-| Easy | 1–50 | 10 |
-| Medium | 1–100 | 5 |
-| Hard | 1–1000 | 10 |
+Statistics: View game results and performance during the session.
 
-## Game Hints
+Difficulty Levels
+
+Level
+
+Range
+
+Attempts
+
+Easy
+
+1–50
+
+10
+
+Medium
+
+1–100
+
+5
+
+Hard
+
+1–1000
+
+10
+
+Game Hints
 
 After each guess, the game provides one of the following messages:
 
-- `Number too low!`
-- `Number too high!`
-- `You won!`
+Number too low!
 
-## Statistics
+Number too high!
+
+You won!
+
+Statistics
 
 The game tracks:
 
-- Total games played.
-- Games won.
-- Win and loss rates.
-- Guesses above and below the secret number.
+Total games played.
 
-## Requirements
+Games won.
 
-- **Java JDK 25**
-- Java module system (`module-info.java`)
-- Eclipse IDE (optional)
+Win and loss rates.
 
-## How to Run
+Guesses above and below the secret number.
 
-### Compile
+Requirements
 
-```bash
+Java JDK 25
+
+Java module system (module-info.java)
+
+Eclipse IDE (optional)
+
+How to Run
+
+Compile
+
 javac -d bin src/module-info.java src/number_guess_game/*.java
-```
 
-### Run
+Run
 
-```bash
 java -p bin -m number_guess_game/number_guess_game.Main
-```
 
-## Project Structure
+Project Structure
 
-```text
 Number-Guessing-Game/
 ├── src/
 │   ├── module-info.java
@@ -67,17 +89,19 @@ Number-Guessing-Game/
 ├── .classpath
 ├── .project
 └── README.md
-```
 
-## Concepts Practiced
+Concepts Practiced
 
-- Conditional statements and loops.
-- Random number generation.
-- Methods and code organization.
-- User input handling.
-- Binary Search algorithm.
-- Basic statistics and data tracking.
+Conditional statements and loops.
 
----
+Random number generation.
 
-**Developed with Java.**
+Methods and code organization.
+
+User input handling.
+
+Binary Search algorithm.
+
+Basic statistics and data tracking.
+
+Developed with Java.
