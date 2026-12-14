@@ -1,72 +1,83 @@
 # Number Guessing Game
 
-Jogo de consola em **Java** onde o computador escolhe um número secreto e o jogador tenta adivinhá-lo, recebendo pistas de *"muito alto"* ou *"muito baixo"* a cada tentativa. Inclui ainda um modo em que o **próprio computador joga** (útil para aulas de matemática) e um sistema de **estatísticas** da sessão.
+A simple **Java console game** where the computer generates a secret number and the player tries to guess it. After each attempt, the game provides hints indicating whether the guess is too high or too low.
 
----
+The game also includes a computer guessing mode using **Binary Search** and a session statistics system.
 
-## Contexto do problema
+## Features
 
-Uma escola primária quer um pequeno jogo de consola para ensinar às crianças a noção de *"maior"* e *"menor"*. O computador escolhe um número secreto e o jogador tenta adivinhá-lo, recebendo pistas.
+- **Play:** Guess the secret number based on the selected difficulty.
+- **Computer Plays:** The computer guesses a secret number using Binary Search.
+- **Statistics:** View game results and performance during the session.
 
-O professor quer poder:
+## Difficulty Levels
 
-- escolher o **nível de dificuldade**;
-- ver **estatísticas** no fim da sessão;
-- para uma aula de matemática) ver o **computador a jogar contra si próprio** com a melhor estratégia possível — a **pesquisa binária**.
+| Level | Range | Attempts |
+|:---:|:---:|:---:|
+| Easy | 1–50 | 10 |
+| Medium | 1–100 | 5 |
+| Hard | 1–1000 | 10 |
 
----
+## Game Hints
 
-## Funcionalidades
+After each guess, the game provides one of the following messages:
 
-Ao arrancar, é apresentado o menu principal:
+- `Number too low!`
+- `Number too high!`
+- `You won!`
 
-| Opção | Acção |
-|:-----:|-------|
-| `1` | **Jogar** — escolhe-se o nível e tenta-se adivinhar o número secreto |
-| `2` | **Computador joga** — o computador tenta adivinhar um número no nível difícil |
-| `3` | **Estatísticas** — mostra os resultados acumulados na sessão |
-| `0` | **Sair** |
+## Statistics
 
-### 🎚️ Níveis de dificuldade
+The game tracks:
 
-| Nível | Intervalo | Tentativas |
-|:-----:|:---------:|:----------:|
-| **1. Fácil**   | 1 – 50   | 10 |
-| **2. Médio**   | 1 – 100  | 5  |
-| **3. Difícil** | 1 – 1000 | 10 |
+- Total games played.
+- Games won.
+- Win and loss rates.
+- Guesses above and below the secret number.
 
-Após cada palpite, o jogo responde com uma de três mensagens:
+## Requirements
 
-- `Numero muito baixo!`
-- `Numero muito alto`
-- `Voce venceu!`
+- **Java JDK 25**
+- Java module system (`module-info.java`)
+- Eclipse IDE (optional)
 
-### Estatísticas
+## How to Run
 
-Durante a sessão são contabilizados:
-
-- número de partidas jogadas e de partidas ganhas;
-- taxa de acertos e taxa de erros;
-- número de palpites **acima** e **abaixo** do número secreto.
-
----
-
-## Requisitos
-
-- **Java 25 (JDK)** — o projecto está configurado para **Java SE 25** e usa o sistema de módulos (`module-info.java`).
-- *(Opcional)* **Eclipse IDE** — o repositório inclui os ficheiros `.project`, `.classpath` e `.settings/`.
-
----
-
-## Como executar
-
-### Pela linha de comandos
-
-Na raiz do projecto:
+### Compile
 
 ```bash
-# Compilar
 javac -d bin src/module-info.java src/number_guess_game/*.java
+```
 
-# Executar
+### Run
+
+```bash
 java -p bin -m number_guess_game/number_guess_game.Main
+```
+
+## Project Structure
+
+```text
+Number-Guessing-Game/
+├── src/
+│   ├── module-info.java
+│   └── number_guess_game/
+│       └── Main.java
+├── .settings/
+├── .classpath
+├── .project
+└── README.md
+```
+
+## Concepts Practiced
+
+- Conditional statements and loops.
+- Random number generation.
+- Methods and code organization.
+- User input handling.
+- Binary Search algorithm.
+- Basic statistics and data tracking.
+
+---
+
+**Developed with Java.**
