@@ -37,14 +37,14 @@ public class Game {
 		
 		int randomNumber = -1; 
 		if (level == 1) {
-			randomNumber  = 1 + random.nextInt(51);
+			randomNumber  = 1 + random.nextInt(50);
 		}else if (level == 2) {
 			
-			randomNumber  = 1 + random.nextInt(101);
+			randomNumber  = 1 + random.nextInt(100);
 			
 		}else {
 			
-			randomNumber  = 1 + random.nextInt(1001);
+			randomNumber  = 1 + random.nextInt(1000);
 		}
 		return randomNumber;
 	}

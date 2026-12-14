@@ -1,7 +1,6 @@
 package number_guess_game;
 import java.util.Random;
 import java.util.Scanner;
-import java.math.*;
 
 public class Main {
 	
@@ -60,19 +59,26 @@ public class Main {
 					
 					
 					partidas++;
-					
-					for(int i = 1; i <= game.getTries(); i++){
+					Random random = new Random();
+					int number = 1 + random.nextInt(1000);
+					int left = 0;
+					int right = 1000;
+					for(int i = 1; i <= game.getTries() && left <= right; i++){
+
 						System.out.println(i + " tentativa de "+game.getTries());
 						System.out.print("Escolheu o numero... ");
-						Random random = new Random();
-						int number = 1 + random.nextInt(1001);
+						
+						number = left + (right - left)/2;
+
 						System.out.println(number);	
 						if (number < game.getRandomNumber()){
 							System.out.println("Numero muito baixo!");
 							tentativasBaixas++;
+							left = number + 1;
 						}else if (number > game.getRandomNumber()){
 							System.out.println("Numero muito alto");
 							tentativasAltas++;
+							right = number - 1;
 						}else{
 							System.out.println("Voce venceu!");
 							acertos++;
