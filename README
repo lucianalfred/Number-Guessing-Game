@@ -1,83 +1,104 @@
-# Number Guessing Game
+\<h1 align="center">Number Guessing Game\</h1>
 
-A simple **Java console game** where the computer generates a secret number and the player tries to guess it. After each attempt, the game provides hints indicating whether the guess is too high or too low.
+\<p align="center">
+&#x20; A simple Java console game where the computer generates a secret number and the player tries to guess it.
+\</p>
 
-The game also includes a computer guessing mode using **Binary Search** and a session statistics system.
+\<p align="center">
+&#x20; The game also includes a computer guessing mode using \<strong>Binary Search\</strong> and a session statistics system.
+\</p>
 
-## Features
+\<h2>Features\</h2>
 
-- **Play:** Guess the secret number based on the selected difficulty.
-- **Computer Plays:** The computer guesses a secret number using Binary Search.
-- **Statistics:** View game results and performance during the session.
+\<ul>
+&#x20; \<li>\<strong>Play:\</strong> Guess the secret number based on the selected difficulty.\</li>
+&#x20; \<li>\<strong>Computer Plays:\</strong> The computer guesses a secret number using Binary Search.\</li>
+&#x20; \<li>\<strong>Statistics:\</strong> View game results and performance during the session.\</li>
+\</ul>
 
-## Difficulty Levels
+\<h2>Difficulty Levels\</h2>
 
-| Level | Range | Attempts |
-|:---:|:---:|:---:|
-| Easy | 1–50 | 10 |
-| Medium | 1–100 | 5 |
-| Hard | 1–1000 | 10 |
+\<table>
+&#x20; \<thead>
+&#x20;   \<tr>
+&#x20;     \<th>Level\</th>
+&#x20;     \<th>Range\</th>
+&#x20;     \<th>Attempts\</th>
+&#x20;   \</tr>
+&#x20; \</thead>
+&#x20; \<tbody>
+&#x20;   \<tr>
+&#x20;     \<td>Easy\</td>
+&#x20;     \<td>1–50\</td>
+&#x20;     \<td>10\</td>
+&#x20;   \</tr>
+&#x20;   \<tr>
+&#x20;     \<td>Medium\</td>
+&#x20;     \<td>1–100\</td>
+&#x20;     \<td>5\</td>
+&#x20;   \</tr>
+&#x20;   \<tr>
+&#x20;     \<td>Hard\</td>
+&#x20;     \<td>1–1000\</td>
+&#x20;     \<td>10\</td>
+&#x20;   \</tr>
+&#x20; \</tbody>
+\</table>
 
-## Game Hints
+\<h2>Game Hints\</h2>
 
-After each guess, the game provides one of the following messages:
+\<ul>
+&#x20; \<li>\<code>Number too low!\</code>\</li>
+&#x20; \<li>\<code>Number too high!\</code>\</li>
+&#x20; \<li>\<code>You won!\</code>\</li>
+\</ul>
 
-- `Number too low!`
-- `Number too high!`
-- `You won!`
+\<h2>Statistics\</h2>
 
-## Statistics
+\<p>The game tracks:\</p>
 
-The game tracks:
+\<ul>
+&#x20; \<li>Total games played.\</li>
+&#x20; \<li>Games won.\</li>
+&#x20; \<li>Win and loss rates.\</li>
+&#x20; \<li>Guesses above and below the secret number.\</li>
+\</ul>
 
-- Total games played.
-- Games won.
-- Win and loss rates.
-- Guesses above and below the secret number.
+\<h2>Requirements\</h2>
 
-## Requirements
+\<ul>
+&#x20; \<li>Java JDK 25\</li>
+&#x20; \<li>Java module system (\<code>module-info.java\</code>)\</li>
+&#x20; \<li>Eclipse IDE (optional)\</li>
+\</ul>
 
-- Java JDK 25
-- Java module system (`module-info.java`)
-- Eclipse IDE (optional)
+\<h2>How to Run\</h2>
 
-## How to Run
+\<h3>Compile\</h3>
 
-### Compile
+\<pre>\<code>javac -d bin src/module-info.java src/number_guess_game/\*.java\</code>\</pre>
 
-```bash
-javac -d bin src/module-info.java src/number_guess_game/*.java
-```
+\<h3>Run\</h3>
 
-### Run
+\<pre>\<code>java -p bin -m number_guess_game/number_guess_game.Main\</code>\</pre>
 
-```bash
-java -p bin -m number_guess_game/number_guess_game.Main
-```
+\<h2>Project Structure\</h2>
 
-## Project Structure
+\<pre> Number-Guessing-Game/ ├── src/ │   ├── module-info.java │   └── number_guess_game/ │       └── Main.java ├── .settings/ ├── .classpath ├── .project └── README.md \</pre>
 
-```text
-Number-Guessing-Game/
-├── src/
-│   ├── module-info.java
-│   └── number_guess_game/
-│       └── Main.java
-├── .settings/
-├── .classpath
-├── .project
-└── README.md
-```
+\<h2>Concepts Practiced\</h2>
 
-## Concepts Practiced
+\<ul>
+&#x20; \<li>Conditional statements and loops.\</li>
+&#x20; \<li>Random number generation.\</li>
+&#x20; \<li>Methods and code organization.\</li>
+&#x20; \<li>User input handling.\</li>
+&#x20; \<li>Binary Search algorithm.\</li>
+&#x20; \<li>Basic statistics and data tracking.\</li>
+\</ul>
 
-- Conditional statements and loops.
-- Random number generation.
-- Methods and code organization.
-- User input handling.
-- Binary Search algorithm.
-- Basic statistics and data tracking.
+\<hr>
 
----
-
-**Developed with Java.**
+\<p align="center">
+&#x20; \<strong>Developed with Java.\</strong>
+\</p>
